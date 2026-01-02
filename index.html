@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV. Gangsal Baraya Konstruksi - Kontraktor Terpercaya di Bali</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+    
+    * {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg, rgba(46, 48, 50, 0.311) 0%, rgba(39, 44, 44, 0.635) 100%);
+    }
+
+    .hero-slideshow {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .hero-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+    }
+
+    .nav-shadow {
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .section-title {
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60%;
+      height: 4px;
+      background: linear-gradient(90deg, #2c2d3417, #393f408c);
+      border-radius: 2px;
+    }
+
+    .project-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .gallery-container {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .gallery-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .gallery-slide.active {
+      opacity: 1;
+    }
+
+    .gallery-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 10;
+      transition: background 0.3s;
+    }
+
+    .gallery-nav:hover {
+      background: rgba(0,0,0,0.7);
+    }
+
+    .gallery-nav.prev {
+      left: 10px;
+    }
+
+    .gallery-nav.next {
+      right: 10px;
+    }
+
+    .gallery-dots {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .gallery-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .gallery-dot.active {
+      background: white;
+      width: 24px;
+      border-radius: 5px;
+    }
+
+    .stat-card {
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: scale(1.05);
+    }
+
+    .testimonial-card {
+      transition: transform 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .team-card {
+      transition: all 0.3s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .team-photo {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+    }
+
+    @media (max-width: 768px) {
+      .gallery-container {
+        height: 250px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full overflow-auto"><!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 bg-white nav-shadow z-50">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+     <div class="flex items-center">
+      <div id="logo-container">
+       <svg class="w-12 h-12" viewbox="0 0 100 100" fill="none"><rect x="10" y="20" width="25" height="60" fill="#FF8C00" rx="2" /> <rect x="40" y="30" width="25" height="50" fill="#DAA520" rx="2" /> <rect x="70" y="15" width="25" height="65" fill="#FF8C00" rx="2" /> <path d="M15 10 L50 5 L85 10" stroke="#2C3E50" stroke-width="3" fill="none" />
+       </svg>
+      </div>
+      <div class="ml-3">
+       <h1 id="nav-company-name" class="text-xl font-bold text-gray-800">CV. Gangsal Baraya Konstruksi</h1>
+       <p class="text-sm text-gray-600">Building Excellence</p>
+      </div>
+     </div><!-- Desktop Menu -->
+     <div class="hidden md:flex space-x-8"><a href="#home" class="text-gray-700 hover:text-orange-600 font-semibold transition">Beranda</a> <a href="#projects" class="text-gray-700 hover:text-orange-600 font-semibold transition">Proyek</a> <a href="#testimonials" class="text-gray-700 hover:text-orange-600 font-semibold transition">Testimoni</a> <a href="#team" class="text-gray-700 hover:text-orange-600 font-semibold transition">Tim Kami</a> <a href="#calculator" class="text-gray-700 hover:text-orange-600 font-semibold transition">Kalkulator</a> <a href="#contact" class="text-gray-700 hover:text-orange-600 font-semibold transition">Kontak</a>
+     </div><!-- Mobile Menu Button --> <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg></button>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden pb-4"><a href="#home" class="block py-2 text-gray-700 hover:text-orange-600 font-semibold">Beranda</a> <a href="#projects" class="block py-2 text-gray-700 hover:text-orange-600 font-semibold">Proyek</a> <a href="#testimonials" class="block py-2 text-gray-700 hover:text-orange-600 font-semibold">Testimoni</a> <a href="#team" class="block py-2 text-gray-700 hover:text-orange-600 font-semibold">Tim Kami</a> <a href="#calculator" class="block py-2 text-gray-700 hover:text-orange-600 font-semibold">Kalkulator</a> <a href="#contact" class="block py-2 text-gray-700 hover:text-orange-600 font-semibold">Kontak</a>
+    </div>
+   </div>
+  </nav><!-- Hero Section with Auto-Slide Background -->
+  <section id="home" class="relative w-full h-screen flex items-center justify-center overflow-hidden" style="margin-top: 80px;">
+   <div class="hero-slideshow" id="hero-slideshow"><!-- Background slides will be inserted here -->
+   </div>
+   <div class="hero-gradient absolute inset-0 z-10"></div>
+   <div class="relative z-20 text-center text-white px-4 max-w-4xl mx-auto">
+    <h1 id="hero-title" class="text-5xl md:text-6xl font-extrabold mb-6 drop-shadow-lg">Membangun Masa Depan Bali</h1>
+    <p id="hero-subtitle" class="text-xl md:text-2xl mb-8 drop-shadow-md font-light">Kontraktor terpercaya untuk proyek konstruksi residensial, komersial, dan infrastruktur di seluruh Bali dengan pengalaman lebih dari 15 tahun.</p>
+    <div class="flex flex-wrap gap-4 justify-center"><a href="#contact" class="bg-white text-orange-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition shadow-xl"> 📞 Hubungi Kami </a> <a href="#calculator" class="bg-orange-800 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-orange-900 transition shadow-xl"> 🧮 Hitung Estimasi </a>
+    </div>
+   </div>
+  </section><!-- Stats Section -->
+  <section class="py-16 bg-gradient-to-r from-orange-600 to-yellow-600">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+     <div class="text-center text-white stat-card">
+      <div class="text-5xl font-extrabold mb-2">
+       15+
+      </div>
+      <div class="text-lg font-semibold">
+       Tahun Pengalaman
+      </div>
+     </div>
+     <div class="text-center text-white stat-card">
+      <div class="text-5xl font-extrabold mb-2">
+       200+
+      </div>
+      <div class="text-lg font-semibold">
+       Proyek Selesai
+      </div>
+     </div>
+     <div class="text-center text-white stat-card">
+      <div class="text-5xl font-extrabold mb-2">
+       150+
+      </div>
+      <div class="text-lg font-semibold">
+       Klien Puas
+      </div>
+     </div>
+     <div class="text-center text-white stat-card">
+      <div class="text-5xl font-extrabold mb-2">
+       50+
+      </div>
+      <div class="text-lg font-semibold">
+       Tenaga Ahli
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Projects Section -->
+  <section id="projects" class="py-20 bg-gray-50">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 section-title">🏗️ Proyek Kami</h2>
+     <p class="text-xl text-gray-600 max-w-2xl mx-auto">Portofolio proyek konstruksi berkualitas tinggi yang telah kami kerjakan</p>
+    </div>
+    <div id="projects-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Projects will be loaded here -->
+    </div>
+   </div>
+  </section><!-- Testimonials Section -->
+  <section id="testimonials" class="py-20 bg-white">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 section-title">💬 Testimoni Klien</h2>
+     <p class="text-xl text-gray-600 max-w-2xl mx-auto">Apa kata mereka yang telah mempercayai kami</p>
+    </div>
+    <div id="testimonials-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Testimonials will be loaded here -->
+    </div>
+   </div>
+  </section><!-- Team Section -->
+  <section id="team" class="py-20 bg-gray-50">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 section-title">👥 Tim Profesional Kami</h2>
+     <p class="text-xl text-gray-600 max-w-2xl mx-auto">Bertemu dengan para ahli yang siap mewujudkan proyek impian Anda</p>
+    </div>
+    <div id="team-container" class="grid md:grid-cols-3 lg:grid-cols-4 gap-8"><!-- Team members will be loaded here -->
+    </div>
+   </div>
+  </section><!-- Calculator Section -->
+  <section id="calculator" class="py-20 bg-white">
+   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+     <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 section-title">🧮 Kalkulator Estimasi Biaya</h2>
+     <p class="text-xl text-gray-600">Hitung perkiraan biaya proyek konstruksi Anda</p>
+    </div>
+    <div class="bg-gradient-to-br from-orange-50 to-yellow-50 rounded-2xl shadow-2xl p-8">
+     <form id="calculator-form" class="space-y-6">
+      <div><label for="project-type" class="block text-lg font-bold text-gray-800 mb-3"> 🏠 Jenis Proyek </label> <select id="project-type" required class="w-full px-4 py-3 border-2 border-orange-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 text-lg"> <option value="">Pilih Jenis Proyek</option> <option value="rumah">Rumah Tinggal</option> <option value="villa">Villa</option> <option value="kantor">Kantor/Komersial</option> <option value="renovasi">Renovasi</option> </select>
+      </div>
+      <div><label for="area-size" class="block text-lg font-bold text-gray-800 mb-3"> 📏 Luas Area (m²) </label> <input type="number" id="area-size" required min="1" placeholder="Masukkan luas dalam meter persegi" class="w-full px-4 py-3 border-2 border-orange-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 text-lg">
+      </div><button type="submit" class="w-full bg-gradient-to-r from-orange-600 to-yellow-600 text-white py-4 rounded-lg font-bold text-xl hover:from-orange-700 hover:to-yellow-700 transition shadow-lg"> 💰 Hitung Estimasi </button>
+     </form>
+     <div id="calculation-result" class="hidden mt-8 p-6 bg-white rounded-xl shadow-lg border-2 border-orange-300">
+      <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">📊 Hasil Estimasi</h3>
+      <div class="space-y-3 text-lg">
+       <div class="flex justify-between items-center py-2 border-b border-gray-200"><span class="text-gray-700 font-semibold">Jenis Proyek:</span> <span id="result-type" class="font-bold text-orange-600"></span>
+       </div>
+       <div class="flex justify-between items-center py-2 border-b border-gray-200"><span class="text-gray-700 font-semibold">Luas Area:</span> <span id="result-area" class="font-bold text-gray-900"></span>
+       </div>
+       <div class="flex justify-between items-center py-2 border-b border-gray-200"><span class="text-gray-700 font-semibold">Harga per m²:</span> <span id="result-price-per-m2" class="font-bold text-gray-900"></span>
+       </div>
+       <div class="flex justify-between items-center py-4 bg-gradient-to-r from-orange-100 to-yellow-100 px-4 rounded-lg mt-4"><span class="text-gray-900 font-bold text-xl">Total Estimasi:</span> <span id="result-total" class="font-extrabold text-2xl text-orange-600"></span>
+       </div>
+      </div>
+      <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800">
+       <p>💡 <strong>Catatan:</strong> Estimasi ini bersifat perkiraan awal. Biaya aktual dapat bervariasi tergantung spesifikasi material, kompleksitas desain, dan lokasi proyek. Hubungi kami untuk konsultasi gratis dan penawaran yang lebih akurat!</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Contact Section -->
+  <section id="contact" class="py-20 bg-gradient-to-br from-orange-600 to-yellow-600">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+     <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-4">📞 Hubungi Kami</h2>
+     <p class="text-xl text-white">Siap mewujudkan proyek impian Anda? Mari berdiskusi!</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8"><!-- Contact Info -->
+     <div class="bg-white rounded-2xl shadow-2xl p-8">
+      <h3 class="text-2xl font-bold text-gray-900 mb-6">📍 Informasi Kontak</h3>
+      <div class="space-y-6">
+       <div class="flex items-start">
+        <div class="text-3xl mr-4">
+         📍
+        </div>
+        <div>
+         <h4 class="font-bold text-gray-900 mb-1">Alamat</h4>
+         <p id="contact-address" class="text-gray-700">Jl. Bypass Ngurah Rai No. 123, Denpasar, Bali 80361</p>
+        </div>
+       </div>
+       <div class="flex items-start">
+        <div class="text-3xl mr-4">
+         📞
+        </div>
+        <div>
+         <h4 class="font-bold text-gray-900 mb-1">Telepon</h4>
+         <p id="contact-phone" class="text-gray-700">+62 361 123 4567</p>
+        </div>
+       </div>
+       <div class="flex items-start">
+        <div class="text-3xl mr-4">
+         📱
+        </div>
+        <div>
+         <h4 class="font-bold text-gray-900 mb-1">WhatsApp</h4>
+         <p id="contact-whatsapp" class="text-gray-700">+62 812 3456 7890</p><a href="#" id="whatsapp-link" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 bg-green-500 text-white px-6 py-2 rounded-full font-bold hover:bg-green-600 transition"> 💬 Chat WhatsApp </a>
+        </div>
+       </div>
+       <div class="flex items-start">
+        <div class="text-3xl mr-4">
+         ✉️
+        </div>
+        <div>
+         <h4 class="font-bold text-gray-900 mb-1">Email</h4>
+         <p id="contact-email" class="text-gray-700">info@gangsalbaraya.com</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Contact Form -->
+     <div class="bg-white rounded-2xl shadow-2xl p-8">
+      <h3 class="text-2xl font-bold text-gray-900 mb-6">✉️ Kirim Pesan</h3>
+      <form id="contact-form" class="space-y-4">
+       <div><label for="name" class="block text-sm font-bold text-gray-700 mb-2">Nama Lengkap</label> <input type="text" id="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Nama Anda">
+       </div>
+       <div><label for="email" class="block text-sm font-bold text-gray-700 mb-2">Email</label> <input type="email" id="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="email@example.com">
+       </div>
+       <div><label for="phone-input" class="block text-sm font-bold text-gray-700 mb-2">Nomor Telepon</label> <input type="tel" id="phone-input" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="+62 812 3456 7890">
+       </div>
+       <div><label for="message" class="block text-sm font-bold text-gray-700 mb-2">Pesan</label> <textarea id="message" required rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Ceritakan tentang proyek Anda..."></textarea>
+       </div><button type="submit" class="w-full bg-gradient-to-r from-orange-600 to-yellow-600 text-white py-3 rounded-lg font-bold text-lg hover:from-orange-700 hover:to-yellow-700 transition shadow-lg"> 📤 Kirim Pesan </button>
+      </form>
+      <div id="form-success" class="hidden mt-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg text-center font-bold">
+       ✅ Pesan Anda berhasil dikirim! Kami akan segera menghubungi Anda.
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-3 gap-8">
+     <div>
+      <div class="flex items-center mb-4">
+       <div id="footer-logo-container">
+        <svg class="w-12 h-12" viewbox="0 0 100 100" fill="none"><rect x="10" y="20" width="25" height="60" fill="#FF8C00" rx="2" /> <rect x="40" y="30" width="25" height="50" fill="#DAA520" rx="2" /> <rect x="70" y="15" width="25" height="65" fill="#FF8C00" rx="2" /> <path d="M15 10 L50 5 L85 10" stroke="#FFFFFF" stroke-width="3" fill="none" />
+        </svg>
+       </div>
+       <h3 id="footer-company-name" class="ml-3 text-xl font-bold">CV. Gangsal Baraya Konstruksi</h3>
+      </div>
+      <p class="text-gray-400">Membangun masa depan Bali dengan dedikasi, kualitas, dan kepercayaan.</p>
+     </div>
+     <div>
+      <h4 class="text-lg font-bold mb-4">Navigasi</h4>
+      <ul class="space-y-2">
+       <li><a href="#home" class="text-gray-400 hover:text-white transition">Beranda</a></li>
+       <li><a href="#projects" class="text-gray-400 hover:text-white transition">Proyek</a></li>
+       <li><a href="#testimonials" class="text-gray-400 hover:text-white transition">Testimoni</a></li>
+       <li><a href="#team" class="text-gray-400 hover:text-white transition">Tim Kami</a></li>
+       <li><a href="#calculator" class="text-gray-400 hover:text-white transition">Kalkulator</a></li>
+       <li><a href="#contact" class="text-gray-400 hover:text-white transition">Kontak</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="text-lg font-bold mb-4">Jam Operasional</h4>
+      <ul class="space-y-2 text-gray-400">
+       <li>Senin - Jumat: 08:00 - 17:00</li>
+       <li>Sabtu: 08:00 - 14:00</li>
+       <li>Minggu: Tutup</li>
+      </ul>
+     </div>
+    </div>
+    <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+     <p>© 2024 <span id="footer-copyright-name">CV. Gangsal Baraya Konstruksi</span>. All rights reserved.</p>
+     <p class="mt-2">Built with ❤️ in Bali</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+    // Load settings from localStorage
+    function loadSettings() {
+      const saved = localStorage.getItem('websiteSettings');
+      if (!saved) {
+        loadDefaultContent();
+        return;
+      }
+
+      const settings = JSON.parse(saved);
+
+      // Update company name
+      if (settings.companyName) {
+        const elements = ['nav-company-name', 'footer-company-name', 'footer-copyright-name'];
+        elements.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = settings.companyName;
+        });
+      }
+
+      // Update logo
+      if (settings.logoUrl && settings.logoUrl.trim() !== '') {
+        updateLogo('logo-container', settings.logoUrl);
+        updateLogo('footer-logo-container', settings.logoUrl);
+      }
+
+      // Update hero section
+      if (settings.heroTitle) {
+        document.getElementById('hero-title').textContent = settings.heroTitle;
+      }
+      if (settings.heroSubtitle) {
+        document.getElementById('hero-subtitle').textContent = settings.heroSubtitle;
+      }
+
+      // Update hero backgrounds
+      if (settings.heroBackgrounds) {
+        loadHeroBackgrounds(settings.heroBackgrounds);
+      }
+
+      // Update contact info
+      if (settings.address) {
+        document.getElementById('contact-address').textContent = settings.address;
+      }
+      if (settings.phone) {
+        document.getElementById('contact-phone').textContent = settings.phone;
+      }
+      if (settings.whatsapp) {
+        const whatsapp = settings.whatsapp.replace(/\D/g, '');
+        document.getElementById('contact-whatsapp').textContent = settings.whatsapp;
+        document.getElementById('whatsapp-link').href = `https://wa.me/${whatsapp}`;
+      }
+      if (settings.email) {
+        document.getElementById('contact-email').textContent = settings.email;
+      }
+
+      // Store prices for calculator
+      window.projectPrices = settings.prices || {
+        rumah: 4500000,
+        villa: 6500000,
+        kantor: 5500000,
+        renovasi: 3500000
+      };
+
+      // Load projects
+      if (settings.projects && settings.projects.length > 0) {
+        loadProjects(settings.projects);
+      } else {
+        loadDefaultProjects();
+      }
+
+      // Load testimonials
+      if (settings.testimonials && settings.testimonials.length > 0) {
+        loadTestimonials(settings.testimonials);
+      } else {
+        loadDefaultTestimonials();
+      }
+
+      // Load team
+      if (settings.team && settings.team.length > 0) {
+        loadTeam(settings.team);
+      } else {
+        loadDefaultTeam();
+      }
+    }
+
+    // Update logo helper
+    function updateLogo(containerId, logoUrl) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      
+      container.innerHTML = `<img src="${logoUrl}" alt="Logo" class="w-12 h-12 object-contain" onerror="this.parentElement.innerHTML='<svg class=\\'w-12 h-12\\' viewBox=\\'0 0 100 100\\' fill=\\'none\\'><rect x=\\'10\\' y=\\'20\\' width=\\'25\\' height=\\'60\\' fill=\\'#FF8C00\\' rx=\\'2\\'/><rect x=\\'40\\' y=\\'30\\' width=\\'25\\' height=\\'50\\' fill=\\'#DAA520\\' rx=\\'2\\'/><rect x=\\'70\\' y=\\'15\\' width=\\'25\\' height=\\'65\\' fill=\\'#FF8C00\\' rx=\\'2\\'/><path d=\\'M15 10 L50 5 L85 10\\' stroke=\\'#2C3E50\\' stroke-width=\\'3\\' fill=\\'none\\'/></svg>';">`;
+    }
+
+    // Load hero backgrounds with auto-slide
+    function loadHeroBackgrounds(backgrounds) {
+      const slideshowContainer = document.getElementById('hero-slideshow');
+      const validBackgrounds = backgrounds.filter(bg => bg && bg.trim() !== '');
+
+      if (validBackgrounds.length === 0) {
+        slideshowContainer.innerHTML = '<div class="hero-slide active" style="background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);"></div>';
+        return;
+      }
+
+      slideshowContainer.innerHTML = validBackgrounds.map((bg, index) => 
+        `<div class="hero-slide ${index === 0 ? 'active' : ''}" style="background-image: url('${bg}');"></div>`
+      ).join('');
+
+      if (validBackgrounds.length > 1) {
+        let currentSlide = 0;
+        setInterval(() => {
+          const slides = document.querySelectorAll('.hero-slide');
+          slides[currentSlide].classList.remove('active');
+          currentSlide = (currentSlide + 1) % slides.length;
+          slides[currentSlide].classList.add('active');
+        }, 5000);
+      }
+    }
+
+    // Load projects
+    function loadProjects(projects) {
+      const container = document.getElementById('projects-container');
+      
+      container.innerHTML = projects.map(project => {
+        const validPhotos = project.photos.filter(p => p && p.trim() !== '');
+        const hasPhotos = validPhotos.length > 0;
+
+        return `
+          <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden">
+            ${hasPhotos ? `
+              <div class="gallery-container" id="gallery-${project.id}">
+                ${validPhotos.map((photo, index) => `
+                  <div class="gallery-slide ${index === 0 ? 'active' : ''}">
+                    <img src="${photo}" alt="${project.name} - Foto ${index + 1}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22%3E%3Crect fill=%22%23ddd%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2224%22 fill=%22%23999%22%3E🏗️ ${project.name}%3C/text%3E%3C/svg%3E';">
+                  </div>
+                `).join('')}
+                ${validPhotos.length > 1 ? `
+                  <button class="gallery-nav prev" onclick="changeSlide('${project.id}', -1)">❮</button>
+                  <button class="gallery-nav next" onclick="changeSlide('${project.id}', 1)">❯</button>
+                  <div class="gallery-dots">
+                    ${validPhotos.map((_, index) => `
+                      <div class="gallery-dot ${index === 0 ? 'active' : ''}" onclick="goToSlide('${project.id}', ${index})"></div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            ` : `
+              <div class="gallery-container" style="background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);">
+                <div class="flex items-center justify-center h-full text-gray-400 text-6xl">
+                  🏗️
+                </div>
+              </div>
+            `}
+            
+            <div class="p-6">
+              <h3 class="text-2xl font-bold text-gray-900 mb-2">${project.name}</h3>
+              <p class="text-gray-600 mb-4">${project.description}</p>
+              <div class="flex items-center justify-between text-sm text-gray-500">
+                <span>📍 ${project.location}</span>
+                <span>📅 ${project.year}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      initGalleries(projects);
+    }
+
+    // Initialize galleries
+    function initGalleries(projects) {
+      projects.forEach(project => {
+        const validPhotos = project.photos.filter(p => p && p.trim() !== '');
+        if (validPhotos.length > 1) {
+          window[`currentSlide_${project.id}`] = 0;
+        }
+      });
+    }
+
+    // Change slide
+    function changeSlide(projectId, direction) {
+      const gallery = document.getElementById(`gallery-${projectId}`);
+      const slides = gallery.querySelectorAll('.gallery-slide');
+      const dots = gallery.querySelectorAll('.gallery-dot');
+      
+      let currentIndex = window[`currentSlide_${projectId}`] || 0;
+      
+      slides[currentIndex].classList.remove('active');
+      dots[currentIndex].classList.remove('active');
+      
+      currentIndex = (currentIndex + direction + slides.length) % slides.length;
+      
+      slides[currentIndex].classList.add('active');
+      dots[currentIndex].classList.add('active');
+      
+      window[`currentSlide_${projectId}`] = currentIndex;
+    }
+
+    // Go to specific slide
+    function goToSlide(projectId, index) {
+      const gallery = document.getElementById(`gallery-${projectId}`);
+      const slides = gallery.querySelectorAll('.gallery-slide');
+      const dots = gallery.querySelectorAll('.gallery-dot');
+      
+      const currentIndex = window[`currentSlide_${projectId}`] || 0;
+      
+      slides[currentIndex].classList.remove('active');
+      dots[currentIndex].classList.remove('active');
+      
+      slides[index].classList.add('active');
+      dots[index].classList.add('active');
+      
+      window[`currentSlide_${projectId}`] = index;
+    }
+
+    // Load testimonials
+    function loadTestimonials(testimonials) {
+      const container = document.getElementById('testimonials-container');
+      
+      container.innerHTML = testimonials.map(testimonial => {
+        const stars = '⭐'.repeat(testimonial.rating || 5);
+        
+        return `
+          <div class="testimonial-card bg-white rounded-xl shadow-lg p-6 border-t-4 border-orange-500">
+            <div class="text-2xl mb-4">${stars}</div>
+            <p class="text-gray-700 mb-6 italic">"${testimonial.content}"</p>
+            <div class="border-t pt-4">
+              <p class="font-bold text-gray-900">${testimonial.name}</p>
+              <p class="text-sm text-gray-600">${testimonial.position}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Load team
+    function loadTeam(team) {
+      const container = document.getElementById('team-container');
+      
+      container.innerHTML = team.map(member => {
+        return `
+          <div class="team-card bg-white rounded-xl shadow-lg overflow-hidden">
+            ${member.photo && member.photo.trim() !== '' ? `
+              <img src="${member.photo}" alt="${member.name}" class="team-photo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect fill=%22%23ddd%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2260%22 fill=%22%23999%22%3E👤%3C/text%3E%3C/svg%3E';">
+            ` : `
+              <div class="team-photo bg-gradient-to-br from-orange-200 to-yellow-200 flex items-center justify-center text-6xl">
+                👤
+              </div>
+            `}
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold text-gray-900 mb-2">${member.name}</h3>
+              <p class="text-gray-600 font-semibold">${member.position}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Load default content
+    function loadDefaultContent() {
+      window.projectPrices = {
+        rumah: 4500000,
+        villa: 6500000,
+        kantor: 5500000,
+        renovasi: 3500000
+      };
+      loadDefaultProjects();
+      loadDefaultTestimonials();
+      loadDefaultTeam();
+    }
+
+    function loadDefaultProjects() {
+      loadProjects([
+        {
+          id: 'p1',
+          name: 'Villa Mewah Seminyak',
+          description: 'Villa modern 4 kamar dengan kolam renang infinity dan pemandangan sawah',
+          location: 'Seminyak',
+          year: '2024',
+          photos: []
+        },
+        {
+          id: 'p2',
+          name: 'Kantor Modern Denpasar',
+          description: 'Gedung perkantoran 3 lantai dengan fasilitas lengkap dan parkir basement',
+          location: 'Denpasar',
+          year: '2023',
+          photos: []
+        },
+        {
+          id: 'p3',
+          name: 'Resort Boutique Ubud',
+          description: 'Resort eksklusif 12 villa dengan konsep eco-friendly dan pemandangan alam',
+          location: 'Ubud',
+          year: '2024',
+          photos: []
+        }
+      ]);
+    }
+
+    function loadDefaultTestimonials() {
+      loadTestimonials([
+        {
+          id: 't1',
+          name: 'Budi Santoso',
+          position: 'Pemilik Villa Seminyak',
+          content: 'Pelayanan sangat profesional! Villa saya selesai tepat waktu dengan kualitas luar biasa.',
+          rating: 5
+        },
+        {
+          id: 't2',
+          name: 'Made Wirawan',
+          position: 'Direktur PT. Bali Prima',
+          content: 'CV. Gangsal Baraya adalah kontraktor terbaik di Bali. Sangat direkomendasikan!',
+          rating: 5
+        }
+      ]);
+    }
+
+    function loadDefaultTeam() {
+      loadTeam([
+        {
+          id: 'tm1',
+          name: 'I Made Surya',
+          position: 'Project Manager',
+          photo: ''
+        },
+        {
+          id: 'tm2',
+          name: 'Ni Wayan Sari',
+          position: 'Architect',
+          photo: ''
+        }
+      ]);
+    }
+
+    // Calculator
+    document.getElementById('calculator-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const projectType = document.getElementById('project-type').value;
+      const areaSize = parseFloat(document.getElementById('area-size').value);
+      
+      if (!projectType || !areaSize || areaSize <= 0) {
+        return;
+      }
+
+      const prices = window.projectPrices || {
+        rumah: 4500000,
+        villa: 6500000,
+        kantor: 5500000,
+        renovasi: 3500000
+      };
+
+      const pricePerM2 = prices[projectType];
+      const totalCost = pricePerM2 * areaSize;
+
+      const projectNames = {
+        rumah: 'Rumah Tinggal',
+        villa: 'Villa',
+        kantor: 'Kantor/Komersial',
+        renovasi: 'Renovasi'
+      };
+
+      document.getElementById('result-type').textContent = projectNames[projectType];
+      document.getElementById('result-area').textContent = `${areaSize.toLocaleString('id-ID')} m²`;
+      document.getElementById('result-price-per-m2').textContent = `Rp ${pricePerM2.toLocaleString('id-ID')}`;
+      document.getElementById('result-total').textContent = `Rp ${totalCost.toLocaleString('id-ID')}`;
+
+      document.getElementById('calculation-result').classList.remove('hidden');
+      document.getElementById('calculation-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    // Contact form
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const formSuccess = document.getElementById('form-success');
+      formSuccess.classList.remove('hidden');
+      
+      document.getElementById('contact-form').reset();
+      
+      setTimeout(() => {
+        formSuccess.classList.add('hidden');
+      }, 5000);
+
+      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 80;
+          const targetPosition = target.offsetTop - offset;
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Load settings on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSettings();
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b387e6ab62da8c1',t:'MTc2NjY2NzMzNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
